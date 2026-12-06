@@ -18,9 +18,10 @@ html {
 body {
     margin: 0 auto;
     padding: 0 10px 50px;
-    max-width: 800px;
+    max-width: 540px;
 
-    font-family: Verdana, Arial, sans-serif;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
 }
 
 a       { color: var(--color-accent); }
@@ -29,6 +30,8 @@ a:hover { color: var(--color-text);   }
     color:      var(--color-page); 
     background: var(--color-text);
 }
+
+h1, h2 { text-align: center; }
 
 img {
     max-width: 100%;

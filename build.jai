@@ -1,7 +1,8 @@
 // posts/*.md -> *.html
 // supported:
-//   #
-//   blank lines = separate paragraphs
+//   # = <h1>, ## = <h2>
+//   blank lines = </p><p>
+//   --- = <hr>
 //   html blocks like this: <a href="...">, <img src="img/...">, <b>, <i>
 
 #import "Basic";
@@ -46,7 +47,11 @@ END
                 print_to_builder(*sb, "<h%>", level);
                 append(*sb, trim(advance(t, level)));
                 print_to_builder(*sb, "</h%>\n", level);
-            } else {
+            }
+            else if t[0] == #char "-" {
+                print_to_builder(*sb, "<hr>\n");
+            }
+            else {
                 // A paragraph, or a raw HTML block if it starts with '<'. Runs until a blank line.
                 raw := t[0] == #char "<";
                 if !raw  append(*sb, "<p>");
